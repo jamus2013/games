@@ -1,0 +1,5 @@
+{
+  "games": 10000,
+  "min_dice_to_reroll": 4,
+  "keep_single_one_instead_of_three_ones": true
+}

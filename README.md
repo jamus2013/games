@@ -44,3 +44,24 @@ At any prompt, enter `?` for the rules or `q` to quit. Ctrl-C and Ctrl-D also
 quit. Use `--help` to see all options, including `--target` to change the
 winning score, `--opening` to change the opening requirement (set it to `0` to
 disable), `--ascii` for plain-text dice, and `--seed` for repeatable rolls.
+
+### Strategy simulation
+
+Run `python3 simulate_pharkle_strategy.py` to simulate single-player games up to
+10,000 points. Edit `pharkle_strategy.json` to set the number of games and the
+minimum number of dice that must remain to continue rolling (2–6). After the
+simulator sets aside its chosen scoring dice, it rerolls if the remaining dice
+count is at least this threshold; otherwise, it banks the turn. For example,
+with a threshold of `3`, it rerolls with 3 or more dice left and banks with 1
+or 2 left. Hot dice reset the available count to six. Before the first bank
+meets the 500-point opening requirement, it must continue rolling regardless
+of the threshold. A value of `1` is rejected because it would never bank.
+
+The simulator selects the scoring subset with the highest points, breaking
+ties by keeping fewer dice. It displays simulation progress and reports
+per-game average and median turns and Pharkles, with histograms of both
+distributions.
+
+Set `keep_single_one_instead_of_three_ones` to `true` to keep at most one 1 when
+a roll contains exactly three 1s, rather than taking them as three of a kind.
+Use `--config path/to/file.json` to load a different settings file.
