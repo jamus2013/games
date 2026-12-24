@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Farkle for the terminal.
+"""Pharkle for the terminal.
 
 Any number of players share one keyboard and take turns. Each roll is drawn as
 ASCII dice numbered by position. Type the positions of the dice you want to set
 aside (for example "1 3 4"), then either roll the rest or bank your points.
 
-    python3 farkle.py                      asks for player count and names
-    python3 farkle.py -n 3                 3 players, asks for names
-    python3 farkle.py --names Ann Bo Cy    names given up front
-    python3 farkle.py --help               all options
+    python3 pharkle.py                      asks for player count and names
+    python3 pharkle.py -n 3                 3 players, asks for names
+    python3 pharkle.py --names Ann Bo Cy    names given up front
+    python3 pharkle.py --help               all options
 
 At any prompt: '?' shows the rules, 'q' quits.
 """
@@ -23,7 +23,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 # --------------------------------------------------------------------------
-# Scoring table (the common "standard" Farkle rules - tweak to taste)
+# Scoring table (the common "standard" Pharkle rules - tweak to taste)
 # --------------------------------------------------------------------------
 SINGLE_SCORES = {1: 100, 5: 50}
 KIND_SCORES = {4: 1000, 5: 2000, 6: 3000}  # four / five / six of a kind, any face
@@ -33,8 +33,8 @@ TWO_TRIPLETS = 2500
 
 
 def triple_score(face: int) -> int:
-    """Three of a kind: three 1s = 1000, otherwise face x 100."""
-    return 1000 if face == 1 else face * 100
+    """Three of a kind: three 1s score 300; other faces score face x 100."""
+    return 300 if face == 1 else face * 100
 
 
 def _group_score(face: int, count: int) -> int | None:
@@ -72,7 +72,7 @@ def score_selection(dice: list[int]) -> int | None:
     return max(candidates) if candidates else None
 
 
-def is_farkle(dice: list[int]) -> bool:
+def is_pharkle(dice: list[int]) -> bool:
     """True if no subset of this roll scores anything."""
     counts = Counter(dice)
     if 1 in counts or 5 in counts:
@@ -151,7 +151,7 @@ def rules_text(cfg: Config) -> str:
         else "No opening score needed."
     )
     return f"""
-  ------------------------------ FARKLE RULES ------------------------------
+  ----------------------------- PHARKLE RULES ------------------------------
   Scoring (every die you keep must be part of a scoring set):
     Single 1 ............ {SINGLE_SCORES[1]:>4}     Single 5 ............ {SINGLE_SCORES[5]:>4}
     Three 1s ............ {triple_score(1):>4}     Three 2s..6s ........ face x 100
@@ -162,7 +162,7 @@ def rules_text(cfg: Config) -> str:
 
   Turn: roll six dice and set aside at least one scoring die or combo.
     Then bank your turn total, or roll the dice you have left.
-    A roll with no scoring dice is a FARKLE - you lose the whole turn's points.
+    A roll with no scoring dice is a PHARKLE - you lose the whole turn's points.
   Hot dice: if all six dice score, you may roll all six again.
   {opening}
   First to {cfg.target} triggers the final round: everyone else gets one last turn.
@@ -231,7 +231,7 @@ def ask_roll_or_bank(turn_score: int, dice_left: int) -> str:
 
 
 def play_turn(player: Player, cfg: Config, rng: random.Random) -> int:
-    """Play one full turn. Returns the points to bank (0 on a Farkle)."""
+    """Play one full turn. Returns the points to bank (0 on a Pharkle)."""
     turn_score = 0
     dice_left = 6
     set_aside: list[int] = []
@@ -250,9 +250,9 @@ def play_turn(player: Player, cfg: Config, rng: random.Random) -> int:
         print(render_dice(roll, cfg.ascii_only))
         print()
 
-        if is_farkle(roll):
+        if is_pharkle(roll):
             lost = f" and loses {turn_score} points" if turn_score else ""
-            print(f"  *** FARKLE! No scoring dice - {player.name} busts{lost}. ***")
+            print(f"  *** PHARKLE! No scoring dice - {player.name} busts{lost}. ***")
             return 0
 
         chosen, pts = choose_dice(roll)
@@ -347,7 +347,7 @@ def prompt_player_count() -> int:
 
 def main(argv: list[str] | None = None) -> None:
     global _help_cfg
-    parser = argparse.ArgumentParser(description="Farkle dice game for N players in the terminal.")
+    parser = argparse.ArgumentParser(description="Pharkle dice game for N players in the terminal.")
     parser.add_argument("-n", "--players", type=int, help="number of players")
     parser.add_argument("--names", nargs="+", metavar="NAME", help="player names (sets N if -n is omitted)")
     parser.add_argument("--target", type=int, default=10000, help="winning score (default 10000)")
@@ -372,7 +372,7 @@ def main(argv: list[str] | None = None) -> None:
     players: list[Player] = []
 
     try:
-        print("\n  F A R K L E   (type ? at any prompt for rules, q to quit)\n")
+        print("\n  P H A R K L E   (type ? at any prompt for rules, q to quit)\n")
         if args.names:
             players = [Player(n) for n in args.names]
         else:

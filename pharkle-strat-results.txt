@@ -1,0 +1,26 @@
+Strategy A:
+    Inputs:
+    "min_dice_to_reroll": 3,
+    "keep_single_one_instead_of_three_ones": false
+
+    Results:
+        Median Pharkles per Game: 5
+        Median Turns to 10k Points: 22
+
+Strategy B:
+    Inputs:
+    "min_dice_to_reroll": 2,
+    "keep_single_one_instead_of_three_ones": false
+
+    Results:
+        Median Pharkles per Game: 5
+        Median Turns to 10k Points: 22
+
+Strategy B:
+    Inputs:
+    "min_dice_to_reroll": 4,
+    "keep_single_one_instead_of_three_ones": false
+
+    Results:
+        Median Pharkles per Game: 3
+        Median Turns to 10k Points: 22
